@@ -87,13 +87,3 @@ Although MongoDB is a Document store, we designed a **relational document struct
 
 ---
 
-## 🎯 Interview Cheat-Sheet & Talking Points
-
-Here are key answers to prepare for interviewers:
-
-1.  **"How did you implement animations and styling?"**
-    - *Answer:* "I kept the clean, responsive layout structure using the Bootstrap grid, but I migrated it to React components. For the login and registration pages, I integrated a premium glassmorphic container overlaid on top of a WebGL canvas rendering falling light streaks, powered by the `ogl` WebGL library. This provides hardware-accelerated animations with mouse interaction while maintaining top performance."
-2.  **"How does the patient records feature work?"**
-    - *Answer:* "Every time an appointment is booked, the backend intercepts the transaction, searches for a patient matching the user's email, and links the new appointment object ID to the patient's record array. The admin can then browse the patient directory, select any patient, view their clinical visit history, and update therapist notes that sync to the MongoDB backend."
-3.  **"Why did you use MongoDB instead of SQL?"**
-    - *Answer:* "MongoDB was selected for its schema flexibility, allowing clinical records and patient therapeutic notes to expand over time without requiring heavy migrations. To maintain relations, I utilized mongoose's reference fields to link appointments to patient documents, and indexed fields like name and email to guarantee sub-millisecond search lookups."
