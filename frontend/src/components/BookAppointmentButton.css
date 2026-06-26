@@ -1,0 +1,131 @@
+.book-appointment-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.book-appointment-btn--default {
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-size: 13px;
+  background: linear-gradient(135deg, #ff8a80 0%, #ff5252 50%, #ff8a80 100%);
+  background-size: 200% 200%;
+  color: #fff;
+  box-shadow:
+    0 4px 20px rgba(255, 82, 82, 0.45),
+    0 0 0 2px rgba(255, 255, 255, 0.2) inset;
+  animation: bookBtnGradient 3s ease infinite;
+}
+
+.book-appointment-btn--small {
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-size: 11px;
+  background: linear-gradient(135deg, #ff8a80 0%, #ff5252 100%);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(255, 82, 82, 0.4);
+}
+
+.book-appointment-btn--hero {
+  padding: 16px 36px;
+  border-radius: 50px;
+  font-size: 14px;
+  background: linear-gradient(135deg, #ff8a80 0%, #ff5252 50%, #ff8a80 100%);
+  background-size: 200% 200%;
+  color: #fff;
+  box-shadow: 0 6px 30px rgba(255, 82, 82, 0.5);
+  animation: bookBtnGradient 3s ease infinite;
+}
+
+.book-appointment-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow:
+    0 8px 30px rgba(255, 82, 82, 0.55),
+    0 0 0 2px rgba(255, 255, 255, 0.3) inset;
+}
+
+.book-appointment-btn:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.book-appointment-btn__glow {
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg, #ff8a80, #30C1C1, #ff8a80);
+  opacity: 0;
+  z-index: -1;
+  animation: bookBtnGlow 2s linear infinite;
+  transition: opacity 0.3s;
+}
+
+.book-appointment-btn:hover .book-appointment-btn__glow {
+  opacity: 0.6;
+}
+
+.book-appointment-btn__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  animation: bookBtnPulse 2s ease-out infinite;
+  pointer-events: none;
+}
+
+.book-appointment-btn__content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.book-appointment-btn__icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.book-appointment-btn__arrow {
+  transition: transform 0.3s ease;
+  font-size: 16px;
+}
+
+.book-appointment-btn:hover .book-appointment-btn__arrow {
+  transform: translateX(4px);
+}
+
+@keyframes bookBtnGradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes bookBtnGlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bookBtnPulse {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.15); opacity: 0; }
+}
+
+@media (max-width: 768px) {
+  .book-appointment-btn--default .book-appointment-btn__text {
+    font-size: 11px;
+  }
+
+  .book-appointment-btn--default {
+    padding: 12px 20px;
+  }
+}
